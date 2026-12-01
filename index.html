@@ -47,6 +47,37 @@
       <!-- Sorted assignments will appear inside this list -->
       <ul id="assignmentList" class="task-list"></ul>
     </section>
+    <!-- Section 2: Problem / Photo Submission & Step-by-Step Guide -->
+    <section class="card" id="problemHelperSection">
+      <h2>2. Step-by-Step Problem Helper</h2>
+      <p class="section-hint">Type a question or upload a photo of your assignment to break it down into clear, manageable steps.</p>
+
+      <!-- Subject selector and problem text box -->
+      <div class="input-group">
+        <select id="subjectSelect">
+          <option value="math">Math / Problem Solving</option>
+          <option value="reading">Reading / English</option>
+          <option value="science">Science / Lab Work</option>
+          <option value="writing">Essay / Writing</option>
+        </select>
+        <input type="text" id="problemInput" placeholder="Type your question or describe the assignment...">
+      </div>
+
+      <!-- Photo upload input -->
+      <div class="input-group">
+        <input type="file" id="photoInput" accept="image/*" onchange="previewPhoto()">
+        <button id="generateStepsBtn" onclick="generateStepGuide()">Get Step-by-Step Guide</button>
+      </div>
+
+      <!-- Image preview container (hidden until a photo is selected) -->
+      <div id="photoPreviewContainer" class="preview-box" style="display: none;">
+        <p class="preview-label">Uploaded Work Preview:</p>
+        <img id="photoPreview" alt="Uploaded assignment preview">
+      </div>
+
+      <!-- Step-by-step response area -->
+      <div id="stepGuideOutput" class="guide-box" style="display: none;"></div>
+    </section>
   </main>
   </header>
 </body>

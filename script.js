@@ -70,3 +70,95 @@ function toggleAssignment(index) {
   assignments[index].completed = !assignments[index].completed;
   displayAssignments();
 }
+// FUNCTION:
+// Displays a preview of the image file Jordan selects.
+function previewPhoto() {
+  let fileInput = document.getElementById("photoInput");
+  let previewContainer = document.getElementById("photoPreviewContainer");
+  let previewImage = document.getElementById("photoPreview");
+
+  // CONDITIONAL:
+  // Check if a file was actually chosen.
+  if (fileInput.files && fileInput.files[0]) {
+    // Creates a temporary browser URL so the selected image can be displayed.
+    previewImage.src = URL.createObjectURL(fileInput.files[0]);
+    previewContainer.style.display = "block";
+  } else {
+    previewContainer.style.display = "none";
+  }
+}
+
+// FUNCTION:
+// Generates a diligent step-by-step checklist based on Jordan's problem or photo.
+function generateStepGuide() {
+  let subject = document.getElementById("subjectSelect").value;
+  let problemText = document.getElementById("problemInput").value.trim();
+  let fileInput = document.getElementById("photoInput");
+  let hasPhoto = fileInput.files && fileInput.files.length > 0;
+  let outputBox = document.getElementById("stepGuideOutput");
+
+  // CONDITIONAL:
+  // Require either typed text or a selected photo.
+  if (problemText === "" && !hasPhoto) {
+    alert("Please type a problem or upload a photo of your work first!");
+    return;
+  }
+
+  // ARRAY:
+  // Choose diligent steps based on the selected subject.
+  let steps = [];
+  if (subject === "math") {
+    steps = [
+      "Step 1: Read the problem carefully and highlight all given numbers and units.",
+      "Step 2: Identify exactly what the question is asking you to solve for.",
+      "Step 3: Write down the formula or operation needed before plugging in numbers.",
+      "Step 4: Solve one line at a time, showing every calculation clearly.",
+      "Step 5: Double-check your final answer by plugging it back into the original problem."
+    ];
+  } else if (subject === "reading") {
+    steps = [
+      "Step 1: Read the question first so you know what details to look for.",
+      "Step 2: Skim the passage and underline key evidence or main ideas.",
+      "Step 3: Eliminate answer choices that contradict the text.",
+      "Step 4: Write your response in a complete sentence using evidence from the passage.",
+      "Step 5: Re-read your answer to make sure it directly answers every part of the prompt."
+    ];
+  } else if (subject === "science") {
+    steps = [
+      "Step 1: Identify the key vocabulary terms, variables, or concepts in the question.",
+      "Step 2: Review any data, diagrams, or observations provided in your work.",
+      "Step 3: Connect the cause-and-effect relationship using your class notes.",
+      "Step 4: Draft a clear explanation backed by evidence or data.",
+      "Step 5: Check that your units, labels, and scientific terms are accurate."
+    ];
+  } else {
+    steps = [
+      "Step 1: Break the prompt into smaller questions so you don't miss any requirement.",
+      "Step 2: Brainstorm 2–3 main points and supporting examples in bullet form.",
+      "Step 3: Write a clear topic sentence answering the prompt directly.",
+      "Step 4: Expand each bullet point into complete, well-connected sentences.",
+      "Step 5: Proofread aloud for spelling, punctuation, and clarity before submitting."
+    ];
+  }
+
+  // Build the heading showing what Jordan submitted.
+  let topicTitle = problemText !== "" ? '"' + problemText + '"' : "Uploaded Photo Assignment";
+  let html = "<h3>Diligent Breakdown for: " + topicTitle + "</h3>";
+  html += '<ul class="step-checklist">';
+
+  // LOOP:
+  // Create a checkable list item for every step.
+  for (let i = 0; i < steps.length; i++) {
+    html +=
+      '<li>' +
+        '<label><input type="checkbox"> ' + steps[i] + '</label>' +
+      '</li>';
+  }
+
+  html += "</ul>";
+
+  // OUTPUT:
+  // Show the generated guide on the page.
+  outputBox.innerHTML = html;
+  outputBox.style.display = "block";
+}

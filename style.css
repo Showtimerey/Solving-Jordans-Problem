@@ -126,3 +126,55 @@ button:hover {
   font-weight: bold;
   margin-left: 10px;
 }
+/* Photo preview box styling */
+.preview-box {
+  background-color: #f1f5f9;
+  border: 1px dashed #93c5fd;
+  border-radius: 8px;
+  padding: 12px;
+  margin-bottom: 15px;
+  text-align: center;
+}
+
+.preview-label {
+  margin: 0 0 8px 0;
+  font-size: 13px;
+  font-weight: bold;
+  color: #1e40af;
+}
+
+#photoPreview {
+  max-width: 100%;
+  max-height: 220px;
+  border-radius: 6px;
+}
+
+/* Step-by-step guide output box */
+.guide-box {
+  background-color: #eff6ff;
+  border: 1px solid #bfdbfe;
+  border-radius: 8px;
+  padding: 15px;
+}
+
+.guide-box h3 {
+  margin-top: 0;
+  color: #1d4ed8;
+  font-size: 16px;
+}
+
+.step-checklist {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.step-checklist li {
+  padding: 8px 0;
+  border-bottom: 1px solid #dbeafe;
+  font-size: 14px;
+}
+
+.step-checklist li:last-child {
+  border-bottom: none;
+}
