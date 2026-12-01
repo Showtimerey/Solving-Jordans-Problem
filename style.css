@@ -29,3 +29,100 @@ body {
   margin: 0;
   font-size: 16px;
 }
+/* Main container to keep cards centered and neatly spaced */
+.dashboard {
+  max-width: 800px;
+  margin: 0 auto;
+}
+
+/* White card styling for each feature section */
+.card {
+  background-color: #ffffff;
+  border-radius: 12px;
+  padding: 20px;
+  margin-bottom: 20px;
+  border-left: 6px solid #3b82f6;
+}
+
+.card h2 {
+  margin-top: 0;
+  color: #1d4ed8;
+}
+
+.section-hint {
+  color: #475569;
+  font-size: 14px;
+  margin-bottom: 15px;
+}
+
+/* Row layout for text input, dropdown, and button */
+.input-group {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-bottom: 15px;
+}
+
+.input-group input,
+.input-group select {
+  padding: 10px;
+  border: 1px solid #cbd5e1;
+  border-radius: 8px;
+  font-size: 14px;
+}
+
+.input-group input {
+  flex: 1;
+  min-width: 200px;
+}
+
+/* Blue action button */
+button {
+  background-color: #2563eb;
+  color: #ffffff;
+  border: none;
+  border-radius: 8px;
+  padding: 10px 16px;
+  font-size: 14px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+button:hover {
+  background-color: #1d4ed8;
+}
+
+/* Assignment list styling */
+.task-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.task-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background-color: #f8fafc;
+  border: 1px solid #e2e8f0;
+  border-radius: 8px;
+  padding: 10px 14px;
+  margin-bottom: 8px;
+}
+
+/* Crosses out completed tasks */
+.task-item.completed span.task-name {
+  text-decoration: line-through;
+  color: #94a3b8;
+}
+
+/* Difficulty badge */
+.badge {
+  background-color: #dbeafe;
+  color: #1e40af;
+  padding: 4px 10px;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: bold;
+  margin-left: 10px;
+}
