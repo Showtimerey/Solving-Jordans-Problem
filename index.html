@@ -78,6 +78,35 @@
       <!-- Step-by-step response area -->
       <div id="stepGuideOutput" class="guide-box" style="display: none;"></div>
     </section>
+  <!-- Section 3: 5-Minute Progress Check-In Timer -->
+    <section class="card" id="timerSection">
+      <h2>3. 5-Minute Focus & Progress Timer</h2>
+      <p class="section-hint">Work in focused 5-minute intervals. When the timer rings, check in on your progress until you finish!</p>
+
+      <!-- Countdown clock display -->
+      <div class="timer-display" id="timerDisplay">05:00</div>
+
+      <!-- Timer control buttons -->
+      <div class="input-group timer-controls">
+        <button id="startTimerBtn" onclick="startTimer()">Start 5-Min Timer</button>
+        <button id="pauseTimerBtn" class="secondary-btn" onclick="pauseTimer()">Pause</button>
+        <button id="resetTimerBtn" class="secondary-btn" onclick="resetTimer()">Reset</button>
+        <button id="demoTimerBtn" class="secondary-btn" onclick="startDemoTimer()">Test 5-Sec Demo</button>
+      </div>
+
+      <!-- Check-in prompt (hidden until a 5-minute interval finishes) -->
+      <div id="checkInBox" class="checkin-box" style="display: none;">
+        <h3>Time's Up! Progress Check-In</h3>
+        <p>How is your work going? Did you finish your current assignment or step?</p>
+        <div class="input-group">
+          <button onclick="continueWork()">Not Finished — Start Next 5 Mins</button>
+          <button class="success-btn" onclick="finishWork()">Yes, I'm Finished!</button>
+        </div>
+      </div>
+
+      <!-- Tracks how many 5-minute check-ins Jordan has completed -->
+      <p id="checkInCount" class="checkin-counter">Completed 5-minute check-ins: 0</p>
+    </section>
   </main>
   </header>
 </body>

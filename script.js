@@ -162,3 +162,89 @@ function generateStepGuide() {
   outputBox.innerHTML = html;
   outputBox.style.display = "block";
 }
+// VARIABLES:
+// Stores remaining seconds (300 seconds = 5 minutes), the interval ID, and completed check-ins.
+let secondsLeft = 300;
+let timerInterval = null;
+let completedCheckIns = 0;
+
+// FUNCTION:
+// Updates the MM:SS clock text on the webpage.
+function updateTimerDisplay() {
+  let minutes = Math.floor(secondsLeft / 60);
+  let seconds = secondsLeft % 60;
+
+  // Add a leading zero when numbers are under 10 (e.g., 05:09).
+  let formattedMinutes = minutes < 10 ? "0" + minutes : minutes;
+  let formattedSeconds = seconds < 10 ? "0" + seconds : seconds;
+
+  document.getElementById("timerDisplay").textContent =
+    formattedMinutes + ":" + formattedSeconds;
+}
+
+// FUNCTION:
+// Starts counting down every 1 second (1000 milliseconds).
+function startTimer() {
+  // Prevent starting multiple timers at the same time.
+  if (timerInterval !== null) {
+    return;
+  }
+
+  document.getElementById("checkInBox").style.display = "none";
+
+  timerInterval = setInterval(function() {
+    secondsLeft--;
+    updateTimerDisplay();
+
+    // CONDITIONAL:
+    // When the countdown reaches 0, stop the timer and ask Jordan for a progress check-in.
+    if (secondsLeft <= 0) {
+      clearInterval(timerInterval);
+      timerInterval = null;
+      completedCheckIns++;
+      document.getElementById("checkInCount").textContent =
+        "Completed 5-minute check-ins: " + completedCheckIns;
+      document.getElementById("checkInBox").style.display = "block";
+    }
+  }, 1000);
+}
+
+// FUNCTION:
+// Pauses the countdown without resetting the remaining time.
+function pauseTimer() {
+  clearInterval(timerInterval);
+  timerInterval = null;
+}
+
+// FUNCTION:
+// Resets the timer back to 5 minutes (300 seconds).
+function resetTimer() {
+  pauseTimer();
+  secondsLeft = 300;
+  updateTimerDisplay();
+  document.getElementById("checkInBox").style.display = "none";
+}
+
+// FUNCTION:
+// Sets the timer to 5 seconds so you can test the check-in prompt quickly.
+function startDemoTimer() {
+  pauseTimer();
+  secondsLeft = 5;
+  updateTimerDisplay();
+  startTimer();
+}
+
+// FUNCTION:
+// Resets to a fresh 5-minute interval if Jordan is still working.
+function continueWork() {
+  secondsLeft = 300;
+  updateTimerDisplay();
+  startTimer();
+}
+
+// FUNCTION:
+// Celebrates completion and resets the timer when Jordan finishes.
+function finishWork() {
+  resetTimer();
+  alert("Great job, Jordan! You stayed focused and completed your work!");
+}
